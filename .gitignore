@@ -18,5 +18,15 @@
 !/docs/fonts/
 !/docs/fonts/OFL.txt
 !/docs/fonts/montserrat-*-wght-normal.woff2
+!/docs/neurofunk.html
+!/docs/neurofunk.css
+!/docs/neurofunk.js
+!/docs/neurofunk-clip.json
+!/neurofunk/
+!/neurofunk/*.py
+!/neurofunk/*.md
+!/neurofunk/banks/
+!/neurofunk/banks/theme-*.json
 !/tests/
 !/tests/test_studio.py
+!/tests/test_neurofunk.py

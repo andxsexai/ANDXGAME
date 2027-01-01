@@ -2,7 +2,7 @@
 
 Видеостудия для Mac с Apple Silicon. Соберите раскадровку, выберите стартовый кадр и опишите движение. Генерация работает на локальной LTX 2.3 MLX Q4.
 
-[Открыть демопроект](https://andxsexai.github.io/ANDXGAME/) · [Открыть запущенную студию на Mac](http://127.0.0.1:4387/)
+[Открыть демопроект](https://andxsexai.github.io/ANDXGAME/) · [Открыть запущенную студию на Mac](http://127.0.0.1:4387/) · [Раскадровка нейрофонк-клипа](https://andxsexai.github.io/ANDXGAME/neurofunk.html)
 
 ![Кадр из демопроекта «За горизонтом»](docs/eclipse.webp)
 
@@ -51,11 +51,32 @@
 
 На GitHub Pages публикуется только папка `docs`. Для общего доступа с разных устройств потребуется отдельный HTTPS-сервис с серверной аутентификацией, собственными секретами, закрытым хранилищем и изолированным обработчиком очереди. Не открывайте локальный сервер в Интернет.
 
+## Нейрофонк-клип
+
+В репозитории есть производственный пайплайн философского клипа **«Мир, который осознанно меняет краски»**: 15 тем × 50 уникальных сцен, смена палитры каждые 3 секунды, оживление до 5 секунд и монтаж под 174 BPM.
+
+Полная спецификация лежит в `neurofunk/SPEC.md`, каталог сцен — в `docs/neurofunk-clip.json`. Витрина каталога открывается из студии кнопкой **Клип** или файлом `docs/neurofunk.html`.
+
+Студия по-прежнему оживляет до 10 фото в проекте. Каталог клипа — отдельная раскадровка на 750 сцен: кадры генерируют по промптам, оживляют пачками в LTX и складывают для сборки.
+
+```sh
+python3 -m neurofunk build
+python3 -m neurofunk summary
+python3 -m neurofunk scene 1
+python3 -m neurofunk transitions
+python3 -m neurofunk placeholders /tmp/neurofunk-frames --limit 15
+python3 -m neurofunk assemble --preview --out /tmp/neurofunk-preview.mp4
+python3 -m neurofunk assemble --theme 1 --frames /path/to/frames --clips /path/to/clips --audio track.wav --out theme-01.mp4
+```
+
+Для сборки нужен `ffmpeg`. Если кадров нет, `--preview` и `assemble` строят палитровые заглушки, чтобы проверить ритм, цветосмены и переходы. Имена файлов: `001.png` или `001.mp4`.
+
 ## Проверка
 
 ```sh
 ~/Movies/KEDR-Local-Video/ltx-2-mlx/.venv/bin/python -m unittest discover -s tests -v
 node --check docs/studio.js
+node --check docs/neurofunk.js
 ```
 
 Тесты запускают временный сервер с отдельными тестовыми данными. Для проверки очереди используется тестовая функция без запуска GPU.

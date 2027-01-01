@@ -23,7 +23,8 @@ import renderer
 WEB = Path(__file__).resolve().parent / "docs"
 STATIC = {"index.html", "studio.css", "studio.js", "mark.svg", "eclipse.webp", "orbit.webp",
           "sunset.webp", "eclipse.mp4", "fonts/montserrat-latin-wght-normal.woff2",
-          "fonts/montserrat-cyrillic-wght-normal.woff2"}
+          "fonts/montserrat-cyrillic-wght-normal.woff2", "neurofunk.html", "neurofunk.css",
+          "neurofunk.js", "neurofunk-clip.json"}
 HOME = Path.home() / ".andxgame"
 PORT = 4387
 LIMIT = 12 * 1024**2
