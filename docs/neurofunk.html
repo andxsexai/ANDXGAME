@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0c11">
+  <meta name="description" content="ANDXGAME — раскадровка нейрофонк-клипа: 15 тем, 750 сцен, смена палитры каждые 3 секунды.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ANDXGAME · Нейрофонк-клип</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="neurofunk.css">
+  <script defer src="neurofunk.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="ANDXGAME">ANDX<span>GAME</span></a>
+    <p class="crumb">Нейрофонк-клип · 15 × 50</p>
+    <a class="back" href="./">Студия</a>
+  </header>
+  <section class="hero">
+    <p class="kicker">Философский клип</p>
+    <h1>Мир, который осознанно меняет краски</h1>
+    <p class="lead">Каждые 3 секунды палитра и настроение сменяются, раскрывая процессы общества и путь реализации личности. 750 уникальных фото-сцен, оживление до 5 секунд, монтаж под 174 BPM.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <nav class="themes" id="themes" aria-label="Темы"></nav>
+  <main>
+    <div class="toolbar">
+      <label>Поиск сцены<input id="search" type="search" maxlength="80" placeholder="Заголовок, смысл или номер"></label>
+      <p id="status" role="status">Загружаю каталог…</p>
+    </div>
+    <div class="layout">
+      <ol class="scenes" id="scenes"></ol>
+      <article class="detail" id="detail" hidden></article>
+    </div>
+  </main>
+</body>
+</html>
